@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ListaEnlazada.Logica.UI/ListaEnlazada.Logica.UI.csproj" Id="7ba49f4f-4fbe-413c-b708-d4d0de2d3ae0" />
+  <Project Path="ListaEnlazada.Logica/ListaEnlazada.Logica.csproj" Id="bff213bf-87f7-4c54-bab0-d0418f035727" />
+</Solution>
