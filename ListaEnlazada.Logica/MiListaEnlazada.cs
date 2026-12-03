@@ -19,7 +19,7 @@ namespace ListaEnlazada.Logica
         public bool vacia => _cant == 0;
         public int Cant => _cant;
 
-        
+
         public void Agregar(int num)
         {
             Nodo nvo = new Nodo(num);
@@ -36,7 +36,7 @@ namespace ListaEnlazada.Logica
             _cant++;
         }
 
-         public void Insertar(int num, int posic)
+        public void Insertar(int num, int posic)
         {
             if (posic >= _cant)
             {
@@ -58,7 +58,7 @@ namespace ListaEnlazada.Logica
             }
             _cant++;
         }
-   public void Eliminar(int posic)
+        public void Eliminar(int posic)
         {
             if (vacia)
             {
@@ -114,7 +114,7 @@ namespace ListaEnlazada.Logica
             return sal.ToString();
         }
 
-         private Nodo ObtenerNodo(int posic)
+        private Nodo ObtenerNodo(int posic)
         {
             Nodo act = _inicio;
             for (int i = 0; i < posic; i++)
@@ -122,6 +122,58 @@ namespace ListaEnlazada.Logica
                 act = act.Siguiente;
             }
             return act;
+        }
+
+        //Commit 3: análisis numérico
+        public bool EsPar(int num)
+        {
+            return num % 2 == 0;
+        }
+
+        public bool EsPrimo(int num)
+        {
+            if (num < 2) return false;
+            if (num == 2) return true;
+            if (num % 2 == 0) return false;
+
+            for (int i = 3; (long)i * i <= num; i += 2)
+            {
+                if (num % i == 0)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo act = _inicio;
+            while (act != null)
+            {
+                if (EsPar(act.Dato))
+                {
+                    pares.Agregar(act.Dato);
+                }
+                act = act.Siguiente;
+            }
+            return pares;
+        }
+
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo act = _inicio;
+            while (act != null)
+            {
+                if (EsPrimo(act.Dato))
+                {
+                    primos.Agregar(act.Dato);
+                }
+                act = act.Siguiente;
+            }
+            return primos;
         }
     }
 }
